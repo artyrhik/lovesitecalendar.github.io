@@ -103,6 +103,11 @@ body.night .live-love-note{background:#4a2638bf;border-color:#d595b344}
 @keyframes liveOrbit{0%{opacity:0;transform:scale(.7)}22%{opacity:.65}100%{opacity:0;transform:scale(1.3)}}
 @media(max-width:550px){.live-card{padding:17px;margin:12px 0}.live-heading{flex-wrap:wrap;gap:9px}.live-heading h2{margin-top:4px}.live-badge{font-size:11px;padding:6px 10px}.live-people{margin:19px 0;gap:5px}.live-avatar{width:57px;height:57px}.live-gift{gap:8px;padding:12px 8px}.live-gift-emoji{font-size:26px}.live-gift b{font-size:12px}.live-gift small{font-size:10px}.live-start-buttons{grid-template-columns:1fr}.live-overlay{padding:46px 16px 24px}.live-love-note{padding:24px 16px 20px}}
 @media(prefers-reduced-motion:reduce){.live-card *, .live-overlay *, .live-overlay{animation:none!important;transition:none!important}.live-particles{display:none}}
+.live-setup input[type=email],.live-setup input[type=password]{width:100%;display:block;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;color:var(--ink);margin:5px 0 10px;min-height:46px;font-size:16px}
+.live-setup #liveLogin{margin-top:5px}
+.live-badge[data-state="error"]{background:var(--soft);color:var(--muted)}
+.live-badge[data-state="error"] i{background:#d58d53}
+.live-note-queue{font-size:11px;color:inherit;opacity:.68;margin-top:10px}
 
 </style>
 </head>
@@ -131,27 +136,24 @@ body.night .live-love-note{background:#4a2638bf;border-color:#d595b344}
 <div class="total"><b id="totalDays">0 днів</b> разом · <span class="sec" id="clock">00:00:00</span></div><div class="small-note">Лічильник від опівночі 06.08.2026 за місцевим часом</div></div>
 </section>
 <section class="card live-card" id="liveSection" aria-labelledby="liveTitle">
-  <div class="live-heading"><div><div class="section-label">✦ Навіть на відстані</div><h2 class="title" id="liveTitle">Ми на зв’язку</h2><p class="sub">Один дотик, і твоя любов відчує, що ти поруч.</p></div><div class="live-badge" id="liveBadge" data-state="offline"><i></i><span id="liveBadgeText">Не підключено</span></div></div>
+  <div class="live-heading"><div><div class="section-label">✦ Навіть на відстані</div><h2 class="title" id="liveTitle">Ми на зв’язку</h2><p class="sub">Ніжності, що знаходять дорогу до коханої людини.</p></div><div class="live-badge" id="liveBadge" data-state="offline"><i></i><span id="liveBadgeText">Не підключено</span></div></div>
   <div class="live-people">
-    <div class="live-person"><div class="live-avatar">♡</div><b id="liveMe">Ти</b><small>Цей телефон</small></div>
+    <div class="live-person"><div class="live-avatar">♡</div><b id="liveMe">Ти</b><small id="liveMeState">Твій профіль</small></div>
     <div class="live-bridge" aria-hidden="true"><span></span><div>♥</div><span></span></div>
-    <div class="live-person"><div class="live-avatar partner" id="livePartnerAvatar">♡<i></i></div><b id="livePartner">Твоя половинка</b><small id="livePartnerState">Не підключено</small></div>
+    <div class="live-person"><div class="live-avatar partner" id="livePartnerAvatar">♡<i></i></div><b id="livePartner">Твоя половинка</b><small id="livePartnerState">Невідомо</small></div>
   </div>
   <div class="live-actions">
     <button type="button" id="liveHug" class="live-gift" disabled><span class="live-gift-emoji">🫂</span><span><b>Обійняти онлайн</b><small>Міцно-міцно ♡</small></span></button>
     <button type="button" id="liveKiss" class="live-gift" disabled><span class="live-gift-emoji">💋</span><span><b>Поцілувати онлайн</b><small>Ніжно-ніжно ♡</small></span></button>
   </div>
-  <p class="live-feedback" id="liveFeedback" role="status" aria-live="polite">З’єднайте два телефони, щоб надсилати ніжності наживо.</p>
-  <div class="live-controls"><button type="button" id="liveOpen" class="primary full">З’єднати наші серця ♡</button><button type="button" id="liveDisconnect" class="pill full" hidden>Завершити зв’язок</button></div>
-  <div class="live-setup" id="liveSetup" hidden>
-    <div class="live-setup-top"><div><b>Наш місточок</b><p>Один із вас створює код, інший повертає код-відповідь.</p></div><button type="button" class="text-btn" id="liveCloseSetup" aria-label="Згорнути налаштування">×</button></div>
-    <div class="live-start" id="liveStart"><div class="live-start-buttons"><button type="button" class="primary" id="liveCreate">1. Створити код</button><button type="button" class="pill" id="liveJoinMode">2. Ввести код</button></div><label class="live-lan"><input type="checkbox" id="liveLan"> Ми в одній Wi-Fi (без STUN)</label></div>
-    <div id="liveOutBlock" hidden><label for="liveOut" id="liveOutLabel">Твій код</label><textarea id="liveOut" readonly rows="3" spellcheck="false" aria-label="Код для підключення"></textarea><div class="live-copy-row"><button type="button" class="primary" id="liveCopy">Копіювати</button><button type="button" class="pill" id="liveShare" hidden>Поділитися</button></div><p id="liveOutHint"></p></div>
-    <div id="liveInBlock" hidden><label for="liveIn" id="liveInLabel">Встав код-підключення</label><textarea id="liveIn" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="AA1.…"></textarea><button class="primary full" type="button" id="liveApply">Продовжити ♡</button></div>
-    <button type="button" class="text-btn" id="liveReset" hidden>Почати спочатку</button>
-    <p class="live-privacy">Прямий WebRTC-зв'язок без бази даних. Коди надсилайте лише одне одному. Обоє мають залишатися на сайті. Якщо пряме з’єднання між мережами не вдається, спробуйте одну Wi-Fi.</p>
+  <p class="live-feedback" id="liveFeedback" role="status" aria-live="polite">Увійди один раз, і ніжності будуть знаходити тебе на кожному пристрої.</p>
+  <div id="liveConfigMissing" class="live-setup" hidden><b>Потрібне одноразове налаштування</b><p>Власник сайту має створити проєкт Supabase, виконати setup.sql і встановити Project URL та Publishable key у CONFIG у файлі index.html. Після цього обом доступний вхід.</p></div>
+  <div class="live-setup" id="liveAuth" hidden>
+    <div class="live-setup-top"><div><b id="liveAuthTitle">Приватний акаунт</b><p>Введи email і справжній пароль один раз на цьому пристрої. Вони не зберігаються в HTML.</p></div></div>
+    <form id="liveLoginForm"><label for="liveEmail">Email</label><input id="liveEmail" type="email" maxlength="254" autocomplete="username" inputmode="email" placeholder="твій email" required><label for="livePassword">Пароль акаунта</label><input id="livePassword" type="password" minlength="8" maxlength="128" autocomplete="current-password" required placeholder="Твій пароль"><button type="submit" class="primary full" id="liveLogin">Увійти ♡</button></form>
   </div>
-  <p class="live-foot">Онлайн-статус працює тільки після взаємного підключення. Нічого не відправляється у фоні без вашої дії.</p>
+  <div class="live-controls"><button type="button" id="liveRetry" class="primary full" hidden>Повторити підключення ♡</button><button type="button" id="liveLogout" class="pill full" hidden>Вийти з онлайн-акаунта</button></div>
+  <p class="live-foot">Після входу ніжність зберігається до 30 днів для доставки на кожному пристрої, навіть якщо партнер офлайн. Анімація з’явиться при відкритті сайту. Це не push-сповіщення.</p>
 </section>
 
 <section class="card advent" id="adventSection" aria-labelledby="adventTitle"><div class="advent-head"><div><div class="section-label">✦ Маленька традиція для двох</div><h2 id="adventTitle" tabindex="-1">24 дні ніжності</h2><p class="advent-sub">Ваш особистий адвент-календар. Відкривай по одному подарунку на добу, а квиточки залишаються у твоїй колекції.</p></div><div class="badge" id="adventBadge">0 / 24</div></div><div class="advent-progress" role="progressbar" aria-label="Відкриті подарунки" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" id="adventProgress"><span id="adventFill"></span></div><div class="advent-caption"><span id="adventProfile">Твоя колекція ♡</span><span>24 подарунки</span></div><div class="advent-countdown"><div><div class="countdown-caption" id="adventCountdownTitle">Подарунок №1 чекає</div><div class="advent-clock" id="adventClock">Готовий ♡</div><div class="advent-clock-note" id="adventClockNote">Відлік почнеться після відкриття першого.</div></div><button type="button" class="primary" id="adventClaim">Відкрити 🎁</button></div><div class="advent-grid" id="adventGrid"></div><div class="advent-wallet"><div><b>🎟 Твої квиточки</b><p>Натисни відкритий день, щоб переглянути або використати квиток.</p></div><small id="adventWallet">0 доступно</small></div><p class="advent-storage" id="adventStorage">Прогрес зберігається у цьому браузері окремо для кожного профілю.</p></section>
@@ -440,178 +442,170 @@ const adventPreviousLeave=window.loveLeave;window.loveLeave=function(){closeAdve
 <script>
 (() => {
 'use strict';
-const L=id=>document.getElementById(id);
-const W=window, DOC=document, PROTO='aa-live-1';
+// Public configuration ONLY. Never paste a password, sb_secret_ or service_role key here.
+const CONFIG = {url:"https://wayhcbtbldfhzfnlsgps.supabase.co", key:"sb_publishable_uLLLk-6IbalpR7jVms7D7Q_O_KUBhMw"};
+const L=id=>document.getElementById(id), W=window, DOC=document;
 const other=r=>r==='anya'?'artur':'anya';
 const name=r=>r==='anya'?'Аня':r==='artur'?'Артур':'Ти';
 const validRole=r=>r==='anya'||r==='artur';
-const STUN=[{urls:'stun:stun.l.google.com:19302'}];
-let me='', pc=null, dc=null, session='', mode='idle', epoch=0, busy=false, opened=false;
-let lastSeen=0, peerVisible=false, verified=false, lastSent=0, lastGot=0, lastKind='hug';
-let pending=new Map(), recent=new Set(), queued=null, focusBefore=null;
-let closeTimer=null;
+const uuidRe=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const now=()=>Date.now();
-const show=(id,v)=>{L(id).hidden=!v;};
-const note=t=>{L('liveFeedback').textContent=t;};
-const online=()=>!!(me && dc && dc.readyState==='open' && verified && peerVisible && now()-lastSeen<24000);
-const waiting=()=>!!(pc&&!verified);
+let me='', client=null, epoch=0, authenticated=false, connected=false, verified=false, busy=false, polling=false, sending=false;
+let canRetry=false, device='', tab='', seen=new Set(), gifts=[], queuedIds=new Set(), focusBefore=null, lastKind='hug', lastSent=0, partnerOnline=false;
+let timer=null,sdkPromise=null,currentGift=null,pendingAck=new Set(),pollGeneration=0;
+const show=(id,v)=>L(id).hidden=!v;
+const note=t=>L('liveFeedback').textContent=t;
+function uuid(){
+ if(W.crypto&&typeof W.crypto.randomUUID==='function')return W.crypto.randomUUID();
+ const a=new Uint8Array(16);W.crypto.getRandomValues(a);a[6]=(a[6]&15)|64;a[8]=(a[8]&63)|128;
+ const s=Array.from(a,n=>n.toString(16).padStart(2,'0')).join('');
+ return s.slice(0,8)+'-'+s.slice(8,12)+'-'+s.slice(12,16)+'-'+s.slice(16,20)+'-'+s.slice(20);
+}
+function configValid(){
+ try {const u=new URL(CONFIG.url);return u.protocol==='https:'&&u.hostname.endsWith('.supabase.co')&&u.pathname==='/'&&(/^sb_publishable_[\w-]+$/.test(CONFIG.key));}
+ catch{return false}
+}
+const configReady=configValid();
+const prefix=()=> 'aa-v10-'+new URL(CONFIG.url).hostname+'-'+me;
+function readLocal(k,def){try{const x=localStorage.getItem(k);return x?JSON.parse(x):def}catch{return def}}
+function setLocal(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+function establishDevice(){
+ try{device=readLocal(prefix()+'-device','');if(!uuidRe.test(device)){device=uuid();setLocal(prefix()+'-device',device)}tab=uuid();
+  const saved=readLocal(prefix()+'-seen',[]);seen=new Set(Array.isArray(saved)?saved.filter(x=>uuidRe.test(x)).slice(-250):[]);
+ }catch{device=uuid();tab=uuid();seen=new Set()}
+}
+function remember(id){seen.add(id);while(seen.size>250)seen.delete(seen.values().next().value);setLocal(prefix()+'-seen',Array.from(seen))}
+function apiError(e){
+ const code=String(e?.code||''), msg=String(e?.message||'').toLowerCase();
+ if(code==='42501'||msg.includes('access denied'))return 'Цей акаунт не має доступу до цього профілю.';
+ if(code==='PGRST202'||msg.includes('could not find the function'))return 'У Supabase ще не виконано setup.sql.';
+ if(msg.includes('invalid login credentials'))return 'Неправильний email або пароль.';
+ if(msg.includes('email not confirmed'))return 'Підтвердь email в Supabase.';
+ if(msg.includes('please wait'))return 'Зачекай секунду й спробуй ще раз ♡';
+ return 'Не вдалося зв’язатися з Supabase. Перевір інтернет і стан проєкту.';
+}
 function status(){
- const there=online(), link=!!(dc&&dc.readyState==='open'&&verified);
+ const there=authenticated&&connected&&partnerOnline;
  L('liveSection').classList.toggle('connected',there);
  L('livePartnerAvatar').classList.toggle('online',there);
- const badge=there?'Онлайн':link&&now()-lastSeen<24000&&!peerVisible?'У фоні':pc?'Очікування':'Не підключено';
- L('liveBadge').dataset.state=there?'online':pc?'waiting':'offline';
+ const badge=there?'Онлайн':authenticated&&connected?'Офлайн':busy?'Підключення…':canRetry?'Немає зв’язку':'Не підключено';
+ L('liveBadge').dataset.state=there?'online':busy?'waiting':canRetry?'error':'offline';
  L('liveBadgeText').textContent=badge;
- L('livePartnerState').textContent=there?'На сайті зараз ♡':link&&!peerVisible&&now()-lastSeen<24000?'Сторінка у фоні':waiting()?'З’єднуємось…':pc?'Немає відповіді':'Не підключено';
- const can=there&&!busy&&now()-lastSent>=1500;
- L('liveHug').disabled=L('liveKiss').disabled=!can;
- L('liveReply').disabled=!can;
- show('liveOpen',!there); L('liveOpen').textContent=pc?'Налаштування зв’язку ♡':'З’єднати наші серця ♡';
- show('liveDisconnect',!!pc);
+ L('livePartnerState').textContent=there?'На сайті зараз ♡':authenticated&&connected?'Не на сайті':'Невідомо';
+ L('liveMeState').textContent=authenticated?'Приватний акаунт ♡':'Твій профіль';
+ L('liveHug').disabled=L('liveKiss').disabled=L('liveReply').disabled=!(authenticated&&connected&&!sending&&!busy&&now()-lastSent>=1500);
+ L('liveLogin').disabled=busy;
+ show('liveConfigMissing',!!me&&!configReady);show('liveAuth',!!me&&configReady&&!authenticated&&!busy&&!canRetry);
+ show('liveLogout',authenticated);show('liveRetry',!!me&&configReady&&canRetry&&!busy);
 }
-function renderSetup(){
- show('liveSetup',opened);
- show('liveStart',mode==='idle');
- show('liveInBlock',mode==='join'||mode==='offer');
- show('liveOutBlock',(mode==='offer'||mode==='answer')&&!!L('liveOut').value);
- show('liveReset',mode!=='idle'||!!pc);
- L('liveInLabel').textContent=mode==='offer'?'Встав код-відповідь партнера':'Встав запрошення партнера';
- L('liveApply').textContent=mode==='offer'?'З’єднатися ♡':'Створити відповідь ♡';
- L('liveOutLabel').textContent=mode==='answer'?'Код-відповідь':'Код-запрошення';
- L('liveOutHint').textContent=mode==='answer'?'Надішли код тому, хто запросив тебе. Залиш цю сторінку відкритою.':'Надішли код партнеру. Після цього встав його код-відповідь у поле вище.';
- for(const id of ['liveCreate','liveJoinMode','liveApply','liveCopy','liveShare']) L(id).disabled=busy;
- show('liveShare',typeof navigator.share==='function');
- status();
+function stopTimer(){clearInterval(timer);timer=null}
+function stopClient(c){try{c?.auth.stopAutoRefresh()}catch{}}
+function resetState(){
+ authenticated=connected=verified=busy=polling=sending=canRetry=partnerOnline=false;gifts=[];queuedIds.clear();pendingAck.clear();currentGift=null;seen=new Set();lastSent=0;stopTimer();closeLove(false);
 }
-function randomId(){
- try{const a=new Uint8Array(16); W.crypto.getRandomValues(a);return Array.from(a,n=>n.toString(16).padStart(2,'0')).join('')}catch{return now().toString(36)+Math.random().toString(36).slice(2)}
+async function loadSdk(){
+ if(W.supabase?.createClient)return W.supabase;
+ if(sdkPromise)return sdkPromise;
+ sdkPromise=new Promise((resolve,reject)=>{
+   const s=DOC.createElement('script');let ended=false;
+   const finish=(err)=>{if(ended)return;ended=true;clearTimeout(t);if(err){s.remove();reject(err)}else resolve(W.supabase)};
+   const t=setTimeout(()=>finish(Error('SDK load timeout')),12000);
+   s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0';s.async=true;
+   s.onload=()=>W.supabase?.createClient?finish():finish(Error('SDK unavailable'));s.onerror=()=>finish(Error('SDK unavailable'));
+   DOC.head.appendChild(s);
+ }).catch(e=>{sdkPromise=null;throw e});
+ return sdkPromise;
 }
-function encode(o){return 'AA1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-function decode(text,want){
- const v=String(text).trim().replace(/\s/g,'');
- if(!v.startsWith('AA1.')||v.length>65000)throw Error('Потрібен повний код AA1. Скопіюй його ще раз.');
- let data;
- try{let b=v.slice(4).replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';data=JSON.parse(decodeURIComponent(escape(atob(b))))}catch{throw Error('Не вдалося прочитати код. Перевір, що скопійовано весь текст.')}
- if(!data||data.v!==PROTO||data.from!==other(me)||typeof data.id!=='string'||!/^[a-z0-9]{8,64}$/.test(data.id)||!data.sdp||data.sdp.type!==want||typeof data.sdp.sdp!=='string'||data.sdp.sdp.length>48000)
- throw Error(want==='offer'?'Потрібен код-запрошення саме від іншого профілю.':'Потрібен код-відповідь від іншого профілю.');
- return data;
+async function rpc(c,n,args){const {data,error}=await c.rpc(n,args);if(error)throw error;return data}
+function active(token,c){return token===epoch&&c===client&&validRole(me)}
+async function verify(c,token){
+ const serverRole=await rpc(c,'aa_whoami');
+ if(!active(token,c))return false;
+ if(serverRole!==me){
+   await c.auth.signOut({scope:'local'});if(!active(token,c))return false;
+   throw Object.assign(Error('Access denied'),{code:'42501'});
+ }
+ verified=authenticated=true;canRetry=false;establishDevice();note('Ви на зв’язку ♡ Ніжності можна надсилати навіть офлайн.');status();
+ stopTimer();timer=setInterval(()=>{if(!DOC.hidden)sync(false)},5000);
+ await sync(true);return true;
 }
-function gather(p){
- return new Promise(resolve=>{
-  let done=false, timer;
-  const finish=()=>{if(done)return;done=true; clearTimeout(timer);p.removeEventListener('icegatheringstatechange',check);resolve()};
-  const check=()=>{if(p.iceGatheringState==='complete'||p.signalingState==='closed')finish()};
-  p.addEventListener('icegatheringstatechange',check);timer=setTimeout(finish,10000);check();
- });
-}
-function rawSend(type,data={}){
- if(!dc||dc.readyState!=='open'||!me||!session)return false;
- try{dc.send(JSON.stringify({v:PROTO,id:session,from:me,type,...data}));return true}catch{return false}
-}
-function presence(){rawSend('presence',{visible:!DOC.hidden})}
-function resetConnection(message='',keepSetup=opened){
- epoch++;
- const old=pc, ch=dc;
- if(ch&&ch.readyState==='open')rawSend('bye');
- pc=null; dc=null; session=''; verified=false; peerVisible=false;lastSeen=0;busy=false;mode='idle';lastSent=lastGot=0;pending.clear();recent.clear();queued=null;opened=keepSetup;
- if(ch){ch.onopen=ch.onclose=ch.onerror=ch.onmessage=null;try{ch.close()}catch{}}
- if(old){old.ondatachannel=old.onconnectionstatechange=null;try{old.close()}catch{}}
- L('liveIn').value=L('liveOut').value='';
- closeLove();
- note(message||'З’єднайте два телефони, щоб надсилати ніжності наживо.');
- renderSetup();
-}
-function bind(ch,p){
- if(p!==pc){try{ch.close()}catch{}return}
- if(dc&&dc!==ch){try{ch.close()}catch{}return}
- dc=ch;
- ch.onopen=()=>{if(ch!==dc)return;lastSeen=now();presence();note('Зв’язок є! Чекаємо підтвердження від партнера…');status()};
- ch.onmessage=e=>{if(ch!==dc)return;receive(e.data)};
- ch.onclose=()=>{if(ch===dc)resetConnection('Партнер від’єднався. Створіть нове підключення.',false)};
- ch.onerror=()=>{if(ch===dc)note('З’єднання нестабільне. Якщо не відновиться, створіть новий код.')};
- if(ch.readyState==='open')ch.onopen();
-}
-function makePeer(id,lan,host){
- if(!W.RTCPeerConnection)throw Error('Цей браузер не підтримує WebRTC. Відкрий сайт у Safari або Chrome.');
- const p=new RTCPeerConnection({iceServers:lan?[]:STUN});
- pc=p;session=id;
- p.ondatachannel=e=>{if(pc!==p)return;if(e.channel.label!=='aa-tenderness'||host){try{e.channel.close()}catch{}return}bind(e.channel,p)};
- p.onconnectionstatechange=()=>{
-  if(p!==pc)return;
-  if(p.connectionState==='failed'||p.connectionState==='closed'){resetConnection('Не вдалося з’єднатися напряму. Спробуйте новий код або одну Wi-Fi.',true)}
-  else if(p.connectionState==='disconnected'){lastSeen=0;peerVisible=false;note('Зв’язок перервано. Чекаємо відновлення…');status()}
- };
- if(host)bind(p.createDataChannel('aa-tenderness',{ordered:true}),p);
- return p;
-}
-async function startOffer(){
- if(busy||!me)return;
- const lan=L('liveLan').checked;
- resetConnection('Створюємо місточок між вами…',true);
- busy=true;mode='creating';renderSetup();const token=epoch;
+async function boot(){
+ if(!validRole(me)||!configReady)return;
+ const token=++epoch;const previous=client;client=null;stopClient(previous);resetState();busy=true;status();note('Відкриваємо наш приватний місточок…');
  try{
-  const p=makePeer(randomId(),lan,true);
-  await p.setLocalDescription(await p.createOffer());await gather(p);
-  if(token!==epoch)return;
-  L('liveOut').value=encode({v:PROTO,from:me,id:session,lan,sdp:{type:p.localDescription.type,sdp:p.localDescription.sdp}});
-  mode='offer';note('Код готовий. Надішли його партнеру, потім встав відповідь.');
- }catch(err){if(token===epoch)resetConnection(err.message||'Не вдалося створити код.',true)}
- finally{if(token===epoch){busy=false;renderSetup()}}
+   const sdk=await loadSdk();if(token!==epoch)return;
+   const c=sdk.createClient(CONFIG.url,CONFIG.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:prefix()+'-auth'}});
+   client=c;
+   const {data,error}=await c.auth.getSession();if(!active(token,c))return;if(error)throw error;
+   if(data?.session){await verify(c,token)}else note('Увійди до свого онлайн-акаунта один раз на цьому пристрої.');
+ }catch(e){if(token!==epoch)return;authenticated=verified=connected=false;canRetry=!(String(e?.code)==='42501');note(apiError(e))}
+ finally{if(token===epoch){busy=false;status()}}
 }
-async function applyCode(){
- if(busy||!me)return;
- if(mode==='join'){
-  let input;
-  try{input=decode(L('liveIn').value,'offer')}catch(err){note(err.message);return}
-  resetConnection('Готуємо код-відповідь…',true);busy=true;mode='creating';renderSetup();const token=epoch;
-  try{
-   const p=makePeer(input.id,input.lan===true,false);
-   await p.setRemoteDescription(input.sdp);await p.setLocalDescription(await p.createAnswer());await gather(p);
-   if(token!==epoch)return;
-   L('liveOut').value=encode({v:PROTO,from:me,id:session,lan:input.lan===true,sdp:{type:p.localDescription.type,sdp:p.localDescription.sdp}});
-   mode='answer';note('Код-відповідь готовий. Поверни його партнеру.');
-  }catch(err){if(token===epoch)resetConnection(err.message||'Не вдалося створити відповідь.',true)}
-  finally{if(token===epoch){busy=false;renderSetup()}}
- }else if(mode==='offer'&&pc){
-  let input;try{input=decode(L('liveIn').value,'answer');if(input.id!==session)throw Error('Ця відповідь належить іншому підключенню. Створіть нові коди.')}catch(err){note(err.message);return}
-  const token=epoch,p=pc;busy=true;renderSetup();
-  try{await p.setRemoteDescription(input.sdp);if(token!==epoch)return;if(!verified){mode='connecting';note('Маленьке диво майже готове…')}}
-  catch(err){if(token===epoch)resetConnection('Не вдалося прийняти відповідь. Створіть нові коди.',true)}
-  finally{if(token===epoch){busy=false;renderSetup()}}
- }
+async function login(ev){
+ ev.preventDefault();if(!client||busy||!me)return;
+ const c=client,token=epoch,email=L('liveEmail').value.trim(),password=L('livePassword').value;
+ if(!email||password.length<8){note('Введи email і пароль акаунта (мінімум 8 символів).');return}
+ busy=true;canRetry=false;status();
+ try{
+   const {error}=await c.auth.signInWithPassword({email,password});if(!active(token,c))return;if(error)throw error;
+   L('livePassword').value='';await verify(c,token);
+ }catch(e){if(token===epoch){authenticated=verified=connected=false;note(apiError(e))}}
+ finally{if(token===epoch){busy=false;L('livePassword').value='';status()}}
 }
-function receive(raw){
- if(typeof raw!=='string'||raw.length>2048)return;
- let d;try{d=JSON.parse(raw)}catch{return}
- if(!d||d.v!==PROTO||d.id!==session||d.from!==other(me))return;
- if(d.type==='bye'){resetConnection('Партнер від’єднався.',false);return}
- if(d.type==='presence'){
-  if(typeof d.visible!=='boolean')return;
-  const first=!verified;verified=true;lastSeen=now();peerVisible=d.visible;
-  if(first){opened=false;mode='connected';busy=false;L('liveIn').value=L('liveOut').value='';note('Ви на зв’язку! Надішли трохи любові ♡');presence();renderSetup()}
-  status();return;
- }
- if(!verified)return;
- if(d.type==='ack'&&typeof d.mid==='string'&&pending.has(d.mid)){
-  const item=pending.get(d.mid);pending.delete(d.mid);
-  note(item.kind==='hug'?'Обійми доставлено до твоєї половинки ♡':'Поцілунок доставлено до твоєї половинки ♡');return;
- }
- if(d.type!=='gift'||!['hug','kiss'].includes(d.kind)||typeof d.mid!=='string'||!/^[a-z0-9]{8,64}$/.test(d.mid)||recent.has(d.mid)||now()-lastGot<900)return;
- lastGot=now();recent.add(d.mid);if(recent.size>64)recent.delete(recent.values().next().value);
- if(DOC.hidden){queued=d;return}
- showLove(d.kind);rawSend('ack',{mid:d.mid});
+function validGift(g){return g&&uuidRe.test(g.id)&&['hug','kiss'].includes(g.kind)&&g.sender_role===other(me)}
+async function ack(id,c,token){
+ if(!active(token,c)||!authenticated||!pendingAck.has(id))return;
+ try{await rpc(c,'aa_received',{p_device:device,p_id:id});if(active(token,c))pendingAck.delete(id)}
+ catch{} // A receipt can be retried safely; local seen cache prevents replay meanwhile.
 }
-function sendGift(kind){
- if(!online()||now()-lastSent<1500||!['hug','kiss'].includes(kind)){status();return}
- const mid=randomId();if(!rawSend('gift',{kind,mid})){note('Ніжність не надіслано. Перевір зв’язок.');return}
- lastSent=now();pending.set(mid,{kind,time:lastSent});
+async function sync(force){
+ if(!client||!authenticated||!verified||polling||!device||DOC.hidden&&!force)return;
+ const c=client,token=epoch,gen=++pollGeneration;polling=true;
+ try{
+   const d=await rpc(c,'aa_sync',{p_device:device,p_tab:tab,p_visible:!DOC.hidden});
+   if(!active(token,c)||gen!==pollGeneration)return;
+   if(!d||d.role!==me||typeof d.online!=='boolean'||!Array.isArray(d.gifts))throw Error('Invalid sync response');
+   const wasConnected=connected;connected=true;canRetry=false;partnerOnline=d.online;
+   if(!wasConnected)note('Зв’язок є! Надсилай ніжності навіть коли партнер офлайн ♡');
+   for(const g of d.gifts){
+     if(!validGift(g))continue;
+     if(seen.has(g.id)){pendingAck.add(g.id);continue}
+     if(!queuedIds.has(g.id)&&currentGift?.id!==g.id){gifts.push(g);queuedIds.add(g.id)}
+   }
+   status();maybeShow();
+   // One bounded batch of idempotent receipt requests on each successful sync.
+   for(const id of Array.from(pendingAck).slice(0,10))await ack(id,c,token);
+ }catch(e){
+   if(!active(token,c))return;
+   connected=partnerOnline=false;
+   const code=String(e?.code||'');
+   if(code==='42501'||code==='PGRST301'||String(e?.message||'').includes('JWT expired')){
+     authenticated=verified=false;stopTimer();canRetry=true;
+   }else canRetry=true;
+   note(apiError(e));status();
+ }finally{if(token===epoch&&gen===pollGeneration)polling=false}
+}
+function maybeShow(){
+ if(!authenticated||DOC.hidden||!L('liveOverlay').hidden||currentGift||!gifts.length)return;
+ const g=gifts.shift();queuedIds.delete(g.id);
+ if(seen.has(g.id)){pendingAck.add(g.id);maybeShow();return}
+ currentGift=g;showLove(g.kind);
+ remember(g.id);pendingAck.add(g.id);ack(g.id,client,epoch);
+}
+async function sendGift(kind){
+ if(!authenticated||!connected||sending||now()-lastSent<1500||!['hug','kiss'].includes(kind))return;
+ const c=client,token=epoch,p_id=uuid();sending=true;lastSent=now();
  note(kind==='hug'?'Твої обійми летять… ♡':'Твій поцілунок летить… ♡');status();
+ try{
+   const id=await rpc(c,'aa_send',{p_kind:kind,p_id});if(!active(token,c))return;
+   if(id!==p_id)throw Error('No delivery confirmation');
+   note(partnerOnline?'Ніжність надіслано! ♡':'Ніжність збережено. Партнер побачить її, коли відкриє сайт ♡');
+ }catch(e){if(active(token,c))note(apiError(e)+' Якщо підтвердження немає, не надсилай багато разів.')}
+ finally{if(active(token,c)){sending=false;status()}}
 }
 function showLove(kind){
- if(!me)return;
  lastKind=kind;
- const from=name(other(me)), hug=kind==='hug';
- focusBefore=DOC.activeElement;
+ const from=name(other(me)), hug=kind==='hug';focusBefore=DOC.activeElement;
  L('liveModalEmoji').textContent=hug?'🫂':'💋';
  L('liveSender').textContent=from+(other(me)==='anya'?' надіслала':' надіслав')+' тобі ♡';
  L('liveModalTitle').textContent=hug?'Міцні обійми!':'Солодкий поцілунок!';
@@ -619,50 +613,56 @@ function showLove(kind){
  L('liveReply').textContent=hug?'Обійняти у відповідь ♡':'Поцілувати у відповідь ♡';
  const particles=L('liveParticles');particles.textContent='';
  for(let i=0;i<42;i++){
-  const e=DOC.createElement('span');e.className='live-particle';e.textContent=i%4===0?'✦':i%3===0?'♡':'♥';
-  const angle=i/42*Math.PI*2+Math.random()*.25, dist=90+Math.random()*Math.min(W.innerHeight,W.innerWidth)*.72;
-  for(const [k,v] of Object.entries({'--dx':Math.cos(angle)*dist+'px','--dy':Math.sin(angle)*dist+'px','--size':10+Math.random()*24+'px','--color':['#fffbf9','#f36c9c','#b9477c','#ffd7e5'][i%4],'--angle':Math.random()*130-65+'deg','--duration':2.2+Math.random()*1.9+'s','--delay':Math.random()*.4+'s'}))e.style.setProperty(k,v);
-  particles.appendChild(e);
+   const e=DOC.createElement('span');e.className='live-particle';e.textContent=i%4===0?'✦':i%3===0?'♡':'♥';
+   const angle=i/42*Math.PI*2+Math.random()*.25,dist=90+Math.random()*Math.min(W.innerHeight,W.innerWidth)*.72;
+   for(const [k,v] of Object.entries({'--dx':Math.cos(angle)*dist+'px','--dy':Math.sin(angle)*dist+'px','--size':10+Math.random()*24+'px','--color':['#fffbf9','#f36c9c','#b9477c','#ffd7e5'][i%4],'--angle':Math.random()*130-65+'deg','--duration':2.2+Math.random()*1.9+'s','--delay':Math.random()*.4+'s'}))e.style.setProperty(k,v);
+   particles.appendChild(e);
  }
  show('liveOverlay',false);void L('liveOverlay').offsetWidth;show('liveOverlay',true);
  status();L('liveModalClose').focus({preventScroll:true});
 }
-function closeLove(){
- if(L('liveOverlay').hidden)return;
- show('liveOverlay',false);L('liveParticles').textContent='';
+function closeLove(next=true){
+ show('liveOverlay',false);L('liveParticles').textContent='';currentGift=null;
  if(focusBefore&&focusBefore.isConnected&&typeof focusBefore.focus==='function')try{focusBefore.focus({preventScroll:true})}catch{}
+ focusBefore=null;if(next&&authenticated)setTimeout(maybeShow,300);
 }
-async function copyCode(){
- const text=L('liveOut').value;if(!text)return;
- try{await navigator.clipboard.writeText(text);note('Код скопійовано! Надішли його своїй половинці.')}
- catch{L('liveOut').focus();L('liveOut').select();try{if(DOC.execCommand('copy')){note('Код скопійовано!');return}}catch{}note('Код виділено. Скопіюй його вручну.')}
+function offline(c=client,oldTab=tab){
+ if(!c||!oldTab)return;
+ // Best effort when switching profile or hiding; presence expires automatically.
+ c.rpc('aa_offline',{p_tab:oldTab}).then(()=>{}).catch(()=>{});
 }
-L('liveOpen').addEventListener('click',()=>{opened=!opened;renderSetup()});
-L('liveCloseSetup').addEventListener('click',()=>{opened=false;renderSetup()});
-L('liveCreate').addEventListener('click',startOffer);
-L('liveJoinMode').addEventListener('click',()=>{mode='join';opened=true;renderSetup();L('liveIn').focus()});
-L('liveApply').addEventListener('click',applyCode);
-L('liveReset').addEventListener('click',()=>resetConnection('Можна створити нове підключення.',true));
-L('liveDisconnect').addEventListener('click',()=>resetConnection('Зв’язок завершено.',false));
-L('liveCopy').addEventListener('click',copyCode);
-L('liveShare').addEventListener('click',async()=>{if(!L('liveOut').value)return;try{await navigator.share({title:'Наш маленький місточок ♡',text:L('liveOut').value})}catch(e){if(e.name!=='AbortError')copyCode()}});
+async function logout(){
+ if(!client)return;
+ const c=client,token=++epoch;offline(c,tab);resetState();busy=true;status();
+ try{const {error}=await c.auth.signOut({scope:'local'});if(error)throw error}catch{try{localStorage.removeItem(prefix()+'-auth')}catch{}stopClient(c);if(token===epoch){client=null;canRetry=true;busy=false;note('Локальну сесію очищено. Підключись заново.');status()}return}
+ if(token!==epoch)return;
+ busy=false;note('Вихід виконано. Увійди знову, коли захочеш.');status();
+}
+L('liveLoginForm').addEventListener('submit',login);
+L('liveRetry').addEventListener('click',()=>{if(authenticated){sync(true)}else boot()});
+L('liveLogout').addEventListener('click',logout);
 L('liveHug').addEventListener('click',()=>sendGift('hug'));L('liveKiss').addEventListener('click',()=>sendGift('kiss'));
-L('liveReply').addEventListener('click',()=>{sendGift(lastKind);closeLove()});
-L('liveDone').addEventListener('click',closeLove);L('liveModalClose').addEventListener('click',closeLove);
+L('liveReply').addEventListener('click',()=>{if(!L('liveReply').disabled){sendGift(lastKind);closeLove()}});
+L('liveDone').addEventListener('click',()=>closeLove());L('liveModalClose').addEventListener('click',()=>closeLove());
 DOC.addEventListener('keydown',e=>{if(e.key==='Escape'&&!L('liveOverlay').hidden){e.stopPropagation();closeLove()}});
 DOC.addEventListener('visibilitychange',()=>{
- presence();if(!DOC.hidden&&queued&&verified){const gift=queued;queued=null;showLove(gift.kind);rawSend('ack',{mid:gift.mid})}status();
+ if(!authenticated)return;
+ if(DOC.hidden)offline();
+ else {sync(true);maybeShow()}
 });
-W.addEventListener('pagehide',()=>resetConnection('',false));
-setInterval(()=>{
- if(!me)return;
- presence();status();
- for(const [mid,item] of pending){if(now()-item.time>15000){pending.delete(mid);note('Підтвердження не надійшло. Можливо, партнер закрив сайт.');}}
-},2500);
-setInterval(status,250);
-const oldEnter=W.loveEnter;W.loveEnter=function(r){if(typeof oldEnter==='function')oldEnter(r);if(!validRole(r))return;resetConnection('',false);me=r;L('liveMe').textContent=name(r);L('livePartner').textContent=name(other(r));status()};
-const oldLeave=W.loveLeave;W.loveLeave=function(){resetConnection('',false);me='';if(typeof oldLeave==='function')oldLeave()};
-renderSetup();
+W.addEventListener('pagehide',()=>{offline();stopTimer()});
+W.addEventListener('pageshow',e=>{if(e.persisted&&me&&configReady)boot()});
+setInterval(status,500);
+const oldEnter=W.loveEnter;W.loveEnter=function(r){
+ if(typeof oldEnter==='function')oldEnter(r);if(!validRole(r))return;
+ if(client)offline();me=r;L('liveMe').textContent=name(r);L('livePartner').textContent=name(other(r));L('liveAuthTitle').textContent='Приватний акаунт: '+name(r);L('liveEmail').value=L('livePassword').value='';
+ if(configReady)boot();else{resetState();note('Онлайн-ніжності з’являться після налаштування Supabase.');status()}
+};
+const oldLeave=W.loveLeave;W.loveLeave=function(){
+ offline();epoch++;stopClient(client);client=null;resetState();me='';device=tab='';L('liveEmail').value=L('livePassword').value='';status();
+ if(typeof oldLeave==='function')oldLeave();
+};
+status();
 })();
 
 </script>
